@@ -1,0 +1,12 @@
+{
+  "name": "codeverse-3d",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "dev": "concurrently -k -n FRONTEND,BACKEND -c cyan,green \"npm run dev --workspace frontend\" \"npm run dev --workspace backend\"",
+    "build": "npm run build --workspace frontend && npm run build --workspace backend",
+    "install:all": "npm install"
+  },
+  "devDependencies": {"concurrently": "^9.1.2"}
+}

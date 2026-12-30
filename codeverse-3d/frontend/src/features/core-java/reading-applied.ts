@@ -1,0 +1,130 @@
+import { readings } from './reading';
+
+export const appliedReading = readings([
+ ['awt','Knowing the containment hierarchy helps you place controls and troubleshoot missing windows.',[
+  ['Window, Frame and Panel','Window is a top-level AWT container. Frame adds decorations and a title. Panel is an embedded container that groups controls. Build the hierarchy by adding controls to the panel and the panel to the frame.'],
+  ['Text and actions','Label displays read-only text, Button emits commands, TextField edits one line and TextArea edits multiple lines. Read getText() inside a handler to get the current input.'],
+  ['Selections and startup','Checkbox toggles a choice. Share a CheckboxGroup to make choices exclusive. Create the interface on the event dispatch thread and handle window closing to release native resources.']],
+  'Name the container that can appear without another window, and choose between TextArea and TextField for a paragraph.',
+  'Use a frame for the window, panels for groups and controls for input and output.'],
+ ['layouts','Layouts adapt your interface when the window or font changes.',[
+  ['FlowLayout and GridLayout','FlowLayout places controls in order and wraps when needed. GridLayout divides the available area into equal cells. Use GridLayout for a keypad and FlowLayout for a small toolbar.'],
+  ['BorderLayout','Assign components to NORTH, SOUTH, EAST, WEST and CENTER. The center receives remaining space. Nest panels when you need several controls inside one region.'],
+  ['GridBagLayout','GridBagConstraints controls cell position, spanning, alignment, fill and how extra space is distributed. gridx and gridy choose the cell, while weightx and weighty affect growth.']],
+  'Choose a layout for equal buttons and another for a center editor with a top toolbar. Explain your choices.',
+  'Choose layout managers by resizing behavior, and compose panels for more complex screens.'],
+ ['menus','Menus group commands and a native dialog gives the user a familiar file chooser.',[
+  ['MenuBar and Menu','Attach MenuBar to a Frame, add a Menu, then add individual MenuItems. A menu item can register an ActionListener for a command such as Open.'],
+  ['FileDialog','LOAD and SAVE determine the selection mode. Call setVisible and then read getDirectory and getFile. Check for null when the user cancels.'],
+  ['Selection and I/O','Selecting a name gives the program a path. Reading or writing is a separate step with its own validation and IOException handling.']],
+  'Trace the Open command from MenuItem to listener to FileDialog. What indicates cancellation?',
+  'Build the menu hierarchy, handle a command and check the selected file before using it.'],
+ ['swing','Choosing a toolkit and knowing its dispatch model are necessary for responsive desktop programs.',[
+  ['AWT','Standard AWT controls generally use native peers. Look and behavior depend more directly on the operating system. It provides windows, layout managers and event classes used by Swing.'],
+  ['Swing','Most Swing controls are lightweight and offer pluggable look and feel, icons and richer models. JFrame still relies on a native window. Typical counterparts are Panel/JPanel and Button/JButton.'],
+  ['Event dispatch thread','Create and update GUI components on the event dispatch thread. Use SwingWorker for longer operations and apply the result on the dispatch thread when work finishes.']],
+  'Compare AWT and Swing using rendering, component availability and the event thread.',
+  'Swing adds richer components to AWT’s windowing and event infrastructure. Keep handlers responsive.'],
+ ['controls','Form controls encode the kind of input a user can supply and simplify validation.',[
+  ['Display and input','JLabel displays text or an Icon, while JTextField accepts a single text value. JComboBox offers constrained choices and getSelectedItem retrieves the current selection.'],
+  ['Buttons and choices','JButton sends a command. JCheckBox supports independent yes/no choices. JRadioButtons need a shared ButtonGroup for mutually exclusive choices.'],
+  ['Submitting a form','In the action callback, retrieve and trim the text, check required values, read selected items and show either a confirmation or a specific error.']],
+  'Choose components for an avatar, a name, one course and multiple independent preferences.',
+  'Match each input to its control, group radio choices and validate in the submission handler.'],
+ ['advanced','These components organize larger amounts of data so learners can move between views without opening new windows.',[
+  ['Tables and trees','JTable displays rows and columns backed by a table model. JTree displays hierarchical nodes through a tree model. Choose a table for records and a tree for categories with children.'],
+  ['Tabbed panes and scrolling','JTabbedPane selects between named views. JScrollPane provides scroll bars and places a table header above the scrolling viewport. Wrap large tables or trees so they fit in smaller windows.'],
+  ['Progress and hints','JProgressBar can show a known value in a range or indicate indeterminate work. setToolTipText adds a short contextual hint, while important instructions should also be visible in the interface.']],
+  'Explain why a scroll pane is useful for a table and what the model controls.',
+  'Use models for structured data, tabs for distinct views and scroll panes for overflow.'],
+ ['delegation','The delegation model keeps component input separate from application decisions.',[
+  ['Source','A button or text field produces events when a user acts. The source keeps track of registered listeners.'],
+  ['Event object','The event represents what happened. getSource identifies its origin, and specific event types provide details such as the key code or selection state.'],
+  ['Listener and callback','Register a listener suited to the event. The dispatch thread invokes its callback, which can read the event and update the UI. Keep work short so later events can be processed.']],
+  'Identify the source, event and listener when the user clicks Send.',
+  'A source creates an event and delivers it to registered listeners for handling.'],
+ ['events','Choosing the right event type makes a program respond to the user’s intent.',[
+  ['ActionEvent and ItemEvent','ActionEvent signals a command such as clicking a button. ItemEvent signals selecting or deselecting an option. A state change can require inspecting getStateChange.'],
+  ['KeyEvent and MouseEvent','KeyEvent distinguishes keyboard actions and can provide a key code or typed character. MouseEvent gives pointer position and button information and is used for both click and motion callbacks.'],
+  ['TextEvent','An AWT text component can emit TextEvent when its text changes. This covers edits such as paste. Swing text changes are commonly handled with a DocumentListener.']],
+  'Compare keyboard activation of a button, toggling a checkbox and pasting text. Name the matching events.',
+  'Use events that represent the action or state change you need.'],
+ ['listeners','Listener interfaces provide the callback names and signatures your implementation must supply.',[
+  ['ActionListener and ItemListener','Implement actionPerformed(ActionEvent e) for an action and itemStateChanged(ItemEvent e) for a selection. Both interfaces have one abstract method and can be implemented with a lambda.'],
+  ['KeyListener and TextListener','KeyListener provides keyPressed, keyReleased and keyTyped. TextListener provides textValueChanged for AWT text components. Register the listener on the component that receives the input.'],
+  ['Mouse and motion listeners','MouseListener handles clicks, presses, releases, entry and exit. MouseMotionListener handles movement and dragging. Adapter classes supply empty methods so you can override only the callback you need.']],
+  'Why can ActionListener use a lambda while MouseListener often uses an adapter?',
+  'Register on the source and implement the callback for the specific event.'],
+ ['sockets','Distinguishing a host, service and relay helps you understand where a message travels.',[
+  ['Clients, servers and endpoints','A server listens for requests. A client initiates communication. An endpoint combines a transport protocol with an address and port. A connection typically involves two endpoints.'],
+  ['Addressing and ports','IPv4 and IPv6 identify network interfaces. A hostname can resolve to addresses. 127.0.0.1 is IPv4 loopback. Well-known ports occupy 0–1023, with 0 reserved and often used locally to request an available port.'],
+  ['Proxy','A proxy receives a client request and relays it to another service. A forward proxy acts for clients. A reverse proxy commonly sits before servers and can route to several backends.']],
+  'Explain why an IP address alone cannot identify a service and what changes when a proxy is inserted.',
+  'Address the right host and port, then distinguish the first hop from the destination service.'],
+ ['addresses','Address objects give programs a consistent way to represent resolved hosts and inspect network properties.',[
+  ['Factory methods','InetAddress.getByName resolves a name or parses a numeric literal. getAllByName can return multiple addresses. getLoopbackAddress gives a local test address without relying on external DNS.'],
+  ['Instance methods','getHostAddress gives numeric text. isLoopbackAddress tests whether it is a loopback address. getHostName may trigger a reverse lookup when the host name was not already available.'],
+  ['Related types','InetSocketAddress pairs an address or host with a port. SocketOption describes a supported socket setting. Lookups can fail with UnknownHostException, which callers should handle or declare.']],
+  'Explain static factory versus instance method using getByName and getHostAddress.',
+  'Resolve an address, inspect it, and add a port when you need a service endpoint.'],
+ ['tcp','TCP suits applications that need ordered, reliable delivery of a byte stream.',[
+  ['Listening and connecting','A ServerSocket binds and listens. The client Socket connects. The network establishes the connection, then accept returns a connected socket while the listening socket remains available.'],
+  ['Byte stream','Write bytes to the socket output stream and read them at the peer. Separate writes can be combined or split across reads. Use agreement on framing, such as lines, lengths or the end of a stream.'],
+  ['Resources and blocking','accept and reads may block. In the example, shutdownOutput signals completion while leaving the socket readable. try-with-resources closes sockets at scope exit.']],
+  'Why can one call to read return fewer bytes than one call to write sent? How does this example detect the end?',
+  'Connect, accept, exchange framed bytes and close both endpoints.'],
+ ['udp','UDP suits workloads where independent messages and low overhead matter more than built-in delivery guarantees.',[
+  ['DatagramSocket and DatagramPacket','Bind a receiving socket and send a packet with bytes, length and destination address and port. Each received datagram has its own boundary and sender information.'],
+  ['Delivery behavior','UDP does not establish a connection before sending and does not promise that packets arrive, arrive once, or arrive in order. Applications may add timeouts, sequence numbers or retry logic.'],
+  ['Buffers','Supply enough receive space for the expected payload. Decode only the packet’s actual length. A receive timeout allows the application to make progress when no datagram arrives.']],
+  'Contrast TCP stream framing with UDP message boundaries. Explain why getLength matters.',
+  'Construct a packet, send it independently, and handle loss or delay at the application level.'],
+ ['url','Understanding URL components lets a program construct and interpret resource locations consistently.',[
+  ['URL components','A URL includes a scheme, host and path, and can include a port, query and fragment. The scheme determines the protocol and default port. A fragment normally identifies a location within the resource.'],
+  ['Constructing URLs','Parse text with URI.create and use toURL for an absolute URI that uses a supported URL scheme. Read components with getProtocol, getHost, getPath and getQuery. Encode user-supplied components using the appropriate rules.'],
+  ['URLConnection','openConnection creates a connection configuration object. Set timeouts before requesting a stream. Opening or reading that stream may perform network I/O. The example only inspects a local URL and its configuration.']],
+  'Separate host, port and query for https://example.org:8443/books?id=2.',
+  'Parse the location, configure the connection, and distinguish inspecting a URL from fetching it.'],
+ ['jdbc','A standard database API lets applications keep their data-access design across different database engines.',[
+  ['JDBC','Java Database Connectivity defines interfaces for connecting to data sources, running SQL, reading rows and handling database errors. A JDBC driver provides the implementation for a selected engine.'],
+  ['ODBC','Open Database Connectivity is a general driver API used across languages and platforms. It has a similar goal of portable data access but is a different API from JDBC.'],
+  ['Connection lifecycle','A JDBC URL identifies how the driver should connect. Open the connection, run work and close resources. Check SQLException when the database or driver rejects an operation.']],
+  'Contrast the roles of the JDBC API, driver and database. How does ODBC differ?',
+  'The Java application calls JDBC, the driver translates, and the database executes the operation.'],
+ ['tiers','Choosing tiers determines where credentials, validation and SQL access belong.',[
+  ['Two tiers','A client opens a JDBC connection directly to a database. This can be simple for a local desktop tool. Each client needs network access and an appropriate credential.'],
+  ['Three tiers','A client asks an application service to perform an operation. The service authenticates the caller, applies rules and queries the database. Clients do not need the database credentials.'],
+  ['Request flow','A search starts at the UI, goes through the service if present and reaches the database. Rows return through the same layers. The lesson models the service boundary in one Java program.']],
+  'Draw both architectures and identify which component checks permission to edit a record in a three-tier system.',
+  'Two tiers connect directly. Three tiers put business logic and JDBC access behind a service.'],
+ ['drivers','Selecting a driver requires matching the URL scheme, deployment and database.',[
+  ['Types 1 and 2','Type 1 translates JDBC to ODBC. Type 2 calls a native database client library. Both can depend on software outside the Java runtime.'],
+  ['Types 3 and 4','Type 3 connects to middleware that translates the requests. Type 4 implements the database protocol in Java and connects directly. The four types are a classification rather than a list of drivers bundled with the JDK.'],
+  ['DriverManager','Drivers can register through Java’s service provider mechanism. DriverManager selects an available implementation that accepts the URL. A missing driver or wrong URL can cause a No suitable driver error.']],
+  'Which driver type needs middleware? Which needs a native database client library?',
+  'Match the URL to a compatible driver and know which additional components the driver requires.'],
+ ['statements','Choosing the correct statement and managing the connection prevents resource leaks and unsafe query construction.',[
+  ['Connection','A Connection represents a database session and controls transaction settings. Auto-commit usually treats each statement as its own transaction. For grouped changes disable auto-commit, then commit on success or roll back on failure.'],
+  ['Statement','Use a plain Statement for fixed SQL such as a predefined schema command. executeQuery returns rows. executeUpdate commonly returns an affected-row count for writes.'],
+  ['PreparedStatement','Prepare a SQL template with ? placeholders, then bind data such as an ID with setInt or a name with setString. Positions begin at 1. Values are handled as data, and placeholders cannot substitute identifiers such as table names.']],
+  'Choose the statement type for a lookup by student name and explain why quotes in names still work.',
+  'Open a connection, bind parameters for values, execute, and close every resource.'],
+ ['result-set','A cursor lets programs process query results row by row without guessing their size.',[
+  ['Cursor position','A new ResultSet begins before the first row. Call next() to advance. A false return indicates that no further row exists, including the case of an empty result.'],
+  ['Column getters','Use getters matching the expected type, such as getInt("id") and getString("name"). Index-based column positions begin at 1. For nullable primitive columns, call wasNull after the getter.'],
+  ['Ordering and closing','Use ORDER BY when you require a specific row order. Default result sets are generally forward-only. Close the ResultSet before its statement and connection, commonly with nested try-with-resources.']],
+  'Predict how many true and false next calls a loop makes for two rows, then for zero rows.',
+  'Advance before reading and use the right column names and getters.'],
+ ['crud','CRUD maps common application actions to explicit database commands.',[
+  ['Create and read','INSERT creates a row with a unique identifier. SELECT reads matching rows and can sort them. Use executeUpdate for an insert and executeQuery to read a ResultSet.'],
+  ['Update and delete','UPDATE changes selected rows. DELETE removes them. Bind a specific ID in the WHERE clause to limit the change. Check the affected count to distinguish a successful edit from a missing row.'],
+  ['Transactions and validation','Validate inputs before executing SQL. Where several writes form one logical operation, use one transaction so they succeed or fail together. The browser lab uses simulated rows.']],
+  'Write the SQL template for renaming one student by ID. Identify the parameter order and expected count.',
+  'Choose the CRUD operation, bind data in the right order, and confirm what was affected.'],
+ ['management','A complete application connects input, validation, background work and persistent records.',[
+  ['Form and commands','Swing collects an ID and a name, and the user chooses registration, search, update or deletion. Validate the numeric range and any required name before making changes.'],
+  ['Background data access','SwingWorker runs JDBC work away from the event thread. Open a database connection, prepare the chosen SQL, bind inputs and execute it. The done callback can safely update the status display.'],
+  ['Results and errors','Show matching records for searches, or a row count for writes. Report invalid input separately from database or driver failures. Verify duplicate IDs, missing rows and successful saves in the configured desktop database.']],
+  'Explain how the design separates the form, SQL operations and error reporting.',
+  'Validate the form, run a prepared operation off the event thread, and report the result on the UI.'],
+]);
